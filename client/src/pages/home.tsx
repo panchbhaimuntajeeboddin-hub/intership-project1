@@ -51,7 +51,14 @@ export default function Home() {
             <div className="animate-fadeIn">
               <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
                 {t("home.hero.title")}
-                <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent block">
+                <span className="block text-white drop-shadow-lg" style={{ 
+                  background: 'linear-gradient(135deg, #fbbf24, #f97316)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  textShadow: '0 0 20px rgba(251, 191, 36, 0.5)',
+                  fontFamily: 'Inter, "Noto Sans Devanagari", sans-serif'
+                }}>
                   {t("home.hero.subtitle")}
                 </span>
               </h1>
