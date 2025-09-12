@@ -120,8 +120,19 @@ export const registerSchema = z.object({
   lastName: z.string().min(1),
 });
 
-export const profileUpdateSchema = insertUserSchema.extend({
+export const profileUpdateSchema = z.object({
+  firstName: z.string().min(1).optional(),
+  lastName: z.string().min(1).optional(),
+  phoneNumber: z.string().optional(),
+  location: z.string().optional(),
+  university: z.string().optional(),
+  degree: z.string().optional(),
+  major: z.string().optional(),
+  expectedGraduation: z.string().optional(),
+  workMode: z.string().optional(),
   interests: z.array(z.string()).optional(),
+  skills: z.string().optional(),
+  profileComplete: z.boolean().optional(),
 });
 
 // Types
