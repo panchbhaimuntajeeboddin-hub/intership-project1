@@ -1,8 +1,9 @@
 import OpenAI from "openai";
 
-// the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+// Using OpenRouter as the AI provider - compatible with OpenAI SDK
 const openai = new OpenAI({ 
-  apiKey: process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY_ENV_VAR || "" 
+  apiKey: process.env.OPENROUTER_API_KEY || "",
+  baseURL: "https://openrouter.ai/api/v1",
 });
 
 export interface ChatResponse {
@@ -12,9 +13,9 @@ export interface ChatResponse {
 
 export async function getChatResponse(userMessage: string, userId: string): Promise<ChatResponse> {
   try {
-    if (!process.env.OPENAI_API_KEY && !process.env.OPENAI_API_KEY_ENV_VAR) {
+    if (!process.env.OPENROUTER_API_KEY) {
       return {
-        message: "OpenAI API key not configured. Please contact support.",
+        message: "OpenRouter API key not configured. Please contact support.",
         error: true
       };
     }
@@ -32,7 +33,7 @@ export async function getChatResponse(userMessage: string, userId: string): Prom
     Focus on practical steps students can take to improve their internship prospects.`;
 
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "openai/gpt-4o",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userMessage }
@@ -52,7 +53,7 @@ export async function getChatResponse(userMessage: string, userId: string): Prom
       error: false
     };
   } catch (error: any) {
-    console.error("OpenAI API error:", error);
+    console.error("OpenRouter API error:", error);
     
     return {
       message: "I'm having trouble connecting right now. Please try again in a moment, or contact support if the issue persists.",
@@ -63,7 +64,7 @@ export async function getChatResponse(userMessage: string, userId: string): Prom
 
 export async function analyzeProfileForRecommendations(userProfile: any): Promise<string[]> {
   try {
-    if (!process.env.OPENAI_API_KEY && !process.env.OPENAI_API_KEY_ENV_VAR) {
+    if (!process.env.OPENROUTER_API_KEY) {
       return [];
     }
 
@@ -78,7 +79,7 @@ export async function analyzeProfileForRecommendations(userProfile: any): Promis
     Provide actionable recommendations in JSON format: {"recommendations": ["tip1", "tip2", "tip3"]}`;
 
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "openai/gpt-4o",
       messages: [{ role: "user", content: prompt }],
       response_format: { type: "json_object" },
       max_tokens: 300,
