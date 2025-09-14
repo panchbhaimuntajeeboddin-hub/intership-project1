@@ -72,7 +72,7 @@ export function Navbar() {
             </div>
 
             {/* Language Toggle & Auth Buttons */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-3">
               <LanguageToggle />
 
               {!isAuthenticated ? (
@@ -93,26 +93,26 @@ export function Navbar() {
                   </Button>
                 </>
               ) : (
-                <>
-                  <div className="hidden md:flex items-center space-x-3">
+                <div className="hidden md:flex items-center space-x-4">
+                  <div className="flex items-center space-x-2">
                     <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
                       <span className="text-sm font-medium text-primary-foreground">
                         {user?.firstName?.[0]}{user?.lastName?.[0]}
                       </span>
                     </div>
-                    <span className="text-sm font-medium text-foreground">
+                    <span className="text-sm font-medium text-foreground whitespace-nowrap">
                       {user?.firstName} {user?.lastName}
                     </span>
                   </div>
                   <Button
                     variant="outline"
                     onClick={handleLogout}
-                    className="hidden md:block"
+                    className="ml-3"
                     data-testid="button-logout"
                   >
                     {t("nav.logout")}
                   </Button>
-                </>
+                </div>
               )}
 
               {/* Mobile menu button */}
